@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: survey-platform
+  datasource:
+    url: jdbc:mysql://localhost:3306/survey_platform?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username:
+    password:
+  sql:
+    init:
+      mode: never
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  type-enums-package: com.spi.agent.entity
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: survey-platform-producer-group
+    send-message-timeout: 3000
+
+agent:
+  rocketmq:
+    task-topic: investigation-agent-topic
+    task-tag: conclusion-generate
+    result-topic: investigation-agent-result-topic
+    result-consumer-group: java-agent-result-consumer-group
