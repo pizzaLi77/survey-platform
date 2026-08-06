@@ -22,6 +22,9 @@ rocketmq:
     send-message-timeout: 3000
 
 agent:
+  internal-token: dev-token
+  redis:
+    address: redis://127.0.0.1:6379
   rocketmq:
     task-topic: investigation-agent-topic
     task-tag: conclusion-generate

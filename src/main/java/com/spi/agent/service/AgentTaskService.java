@@ -33,6 +33,14 @@ public interface AgentTaskService extends IService<AgentTask> {
     void cancel(String taskId);
 
     /**
+     * 判断任务是否已取消。
+     *
+     * @param taskId Agent任务ID
+     * @return true表示任务已取消
+     */
+    boolean isCanceled(String taskId);
+
+    /**
      * 根据任务ID查询任务，不存在时抛出异常。
      *
      * @param taskId Agent任务ID
