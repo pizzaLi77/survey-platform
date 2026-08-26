@@ -54,7 +54,22 @@ public class AgentEvidenceChain {
     private String sourceImageId;
 
     /**
-     * 证据来源病例记录 ID，当前 Demo 暂不回填，预留给后续精确关联。
+     * 证据来源 OCR 文本块 ID，用于定位到识别结果中的具体文本块。
+     */
+    private String sourceBlockId;
+
+    /**
+     * 证据文本块所在页码，从 1 开始。
+     */
+    private Integer sourcePageNumber;
+
+    /**
+     * 证据文本块坐标 JSON，顺序为 left、top、right、bottom。
+     */
+    private String boundingBox;
+
+    /**
+     * 证据来源病例记录 ID；回调阶段尚未建立记录主键映射时允许为空。
      */
     private Long sourceRecordId;
 

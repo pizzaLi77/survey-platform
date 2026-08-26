@@ -160,7 +160,9 @@ public class AgentCallbackServiceImpl implements AgentCallbackService {
                 entity.setImageName(item.imageName());
                 entity.setOcrText(item.ocrText());
                 entity.setConfidence(toBigDecimal(item.confidence()));
+                entity.setBlocksJson(item.blocks() == null ? null : toJson(item.blocks()));
                 entity.setStatus(item.status() == null ? "SUCCESS" : item.status());
+                entity.setErrorCode(item.errorCode());
                 entity.setErrorMessage(item.errorMessage());
                 entity.setCreateTime(now);
                 ocrResultMapper.insert(entity);
@@ -196,6 +198,9 @@ public class AgentCallbackServiceImpl implements AgentCallbackService {
                 entity.setFieldValue(item.fieldValue());
                 entity.setEvidenceText(item.evidenceText());
                 entity.setSourceImageId(item.sourceImageId());
+                entity.setSourceBlockId(item.sourceBlockId());
+                entity.setSourcePageNumber(item.sourcePageNumber());
+                entity.setBoundingBox(item.boundingBox() == null ? null : toJson(item.boundingBox()));
                 entity.setConfidence(toBigDecimal(item.confidence()));
                 entity.setCreateTime(now);
                 evidenceChainMapper.insert(entity);

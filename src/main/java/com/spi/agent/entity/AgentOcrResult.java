@@ -54,9 +54,19 @@ public class AgentOcrResult {
     private BigDecimal confidence;
 
     /**
+     * OCR 文本块列表 JSON，包含 blockId、页码、原文、坐标和块级置信度。
+     */
+    private String blocksJson;
+
+    /**
      * 单张影像 OCR 状态，例如 SUCCESS 或 FAILED。
      */
     private String status;
+
+    /**
+     * OCR 失败或低置信度时的错误码。
+     */
+    private String errorCode;
 
     /**
      * 单张影像 OCR 失败时的错误信息。
